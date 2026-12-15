@@ -1,0 +1,24 @@
+# Sanal ortam
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# İndirilen veriler
+data/
+data_test/
+data_compact/
+data_spot/
+data_run.out
+*.parquet
+
+# Loglar
+*.log
+
+# Ortam/IDE
+.env
+.idea/
+.vscode/
