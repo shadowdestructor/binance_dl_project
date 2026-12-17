@@ -15,11 +15,11 @@ from binance_dl.config import MARKETS, Config
 CFG = Config(
     market=MARKETS["um"],              # USDⓈ-M futures
     symbols=(),                        # --all-symbols kullanılacağı için boş
-    tfs=("5m", "15m", "30m", "1h", "2h", "4h"),
+    tfs=("1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d"),
     out=Path("./data"),
-    months=12,                         # son 12 tam ay + içinde bulunulan ay
-    concurrency=4,
-    max_weight_ratio=0.5,
+    months=36,                         # son 36 tam ay + içinde bulunulan ay (3 yıl)
+    concurrency=16,                    # aynı anda kaç indirme görevinin paralel çalışacağını belirler 
+    max_weight_ratio=1,                # Binance API rate limitini aşmamak için kullanılacak maksimum ağırlık oranı (1 = %100, 0.5 = %50)
     all_symbols=True,
     quotes=("USDT",),
     include_delisted=True,             # delist olmuş sembolleri de ekle
